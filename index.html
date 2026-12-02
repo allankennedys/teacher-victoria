@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Victoria | Inglês para iniciantes</title>
+<meta name="description" content="Ajudo iniciantes a destravarem o inglês em 6 meses e viajarem sem medo. Matrículas abertas para a Turma Travelers, com conversação com teacher nativo.">
+<meta name="theme-color" content="#1c1631">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 60V30a24 24 0 0 1 48 0v30z' fill='%23ff5a5f'/%3E%3Cpath d='M16 60V32a16 16 0 0 1 32 0v28z' fill='%231743c2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coral:#ff5a5f;
+  --coral-dk:#d23a40;
+  --cobalt:#1743c2;
+  --cobalt-dk:#10339a;
+  --lilac:#ece7ff;
+  --lilac-2:#dcd3ff;
+  --lilac-3:#f7f5ff;
+  --ink:#1c1631;
+  --muted:#4a4363;
+  --white:#fff;
+  --pad:clamp(16px,4vw,40px);
+  --radius:clamp(22px,3vw,34px);
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--white);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+.disp{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.005em;text-wrap:balance}
+section,[id]{scroll-margin-top:16px}
+
+/* FOTO — serve para qualquer proporção de foto.
+   --foco: ponto da foto que fica no centro do corte (x y).
+   --zoom: aproximação. A foto de hoje vem num círculo com cantos escuros,
+   por isso o zoom 1.3; com a foto original, use --zoom:1 e ajuste o --foco. */
+.foto{position:relative;overflow:hidden;background:var(--lilac-2)}
+.foto img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--foco,50% 30%);transform:scale(var(--zoom,1));transform-origin:var(--foco,50% 30%)}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 28px;border-radius:999px;font:800 18px/1.2 Nunito,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;text-align:center;transition:background-color .15s,transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn--cobalt{background:var(--cobalt);color:var(--white)}
+.btn--cobalt:hover{background:var(--cobalt-dk)}
+.btn--coral{background:var(--coral);color:var(--ink)}
+.btn--coral:hover{background:#ff7377}
+.btn--line{background:transparent;color:var(--white);box-shadow:inset 0 0 0 2.5px var(--white)}
+.btn--line:hover{background:rgba(255,255,255,.12)}
+.btn svg{width:20px;height:20px;flex:none}
+.dm{font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:6px 2px;border-bottom:2.5px solid currentColor}
+.dm svg{width:20px;height:20px}
+
+/* adesivo */
+.sticker{display:inline-block;font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.05;padding:10px 16px 11px;border:4px solid var(--white);border-radius:16px;box-shadow:0 0 0 1.5px rgba(28,22,49,.12)}
+.sticker--coral{background:var(--coral);color:var(--ink)}
+.sticker--cobalt{background:var(--cobalt);color:var(--white)}
+.sticker--white{background:var(--white);color:var(--ink)}
+
+/* faixa do topo */
+.strip{background:var(--ink);color:var(--white);font-size:15px}
+.strip .wrap{display:flex;align-items:center;justify-content:center;gap:6px 18px;flex-wrap:wrap;min-height:44px;padding-top:6px;padding-bottom:6px;text-align:center}
+.strip strong{font-weight:900}
+.strip a{display:inline-flex;align-items:center;gap:6px;color:var(--coral);font-weight:800;text-underline-offset:4px;white-space:nowrap}
+.strip a svg{width:16px;height:16px}
+.strip a:focus-visible{outline-color:var(--coral)}
+
+/* cabeçalho */
+.top{padding:16px 0}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-family:Caprasimo,Georgia,serif;font-size:24px;line-height:1;text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand span{color:var(--cobalt)}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a:not(.btn){font-weight:700;font-size:16px;text-decoration:none}
+.nav a:not(.btn):hover{color:var(--cobalt);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.nav .btn{min-height:46px;padding:10px 20px;font-size:16px}
+.top__cta{display:none}
+
+/* hero */
+.hero{background:var(--lilac);border-radius:var(--radius);padding:clamp(26px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,4vw,56px);align-items:center;overflow:hidden}
+.handle{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:17px;margin-bottom:18px;text-decoration:none}
+.handle svg{width:19px;height:19px;flex:none}
+.handle__av{display:none;width:40px;height:40px;border-radius:50%;flex:none;border:2px solid var(--coral);margin-right:4px;--foco:50% 50%;--zoom:1.1}
+.hero h1{font-size:clamp(40px,5.3vw,70px);margin-bottom:22px;color:var(--ink)}
+.hero__copy>p{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:30em}
+.hero__copy>p strong{color:var(--ink)}
+.hero__ctas{margin-top:30px}
+.hero__alt{margin-top:16px;font-size:16px;color:var(--muted)}
+.hero__alt a{color:var(--cobalt);font-weight:800;text-underline-offset:4px;text-decoration-thickness:2px}
+
+.collage{position:relative;width:100%;max-width:470px;justify-self:center;padding:44px 0 34px}
+.arch{position:relative;width:min(320px,68%);margin:0 auto;aspect-ratio:4/5}
+.arch::before{content:"";position:absolute;inset:0;border-radius:999px 999px 0 0;background:var(--coral);transform:translate(-18px,16px)}
+.arch .foto{position:absolute;inset:0;border-radius:999px 999px 0 0;--foco:50% 10%;--zoom:1.25}
+.bubble{max-width:250px;padding:11px 16px 12px;border-radius:22px;font-weight:700;font-size:16px;line-height:1.35}
+.bubble--en{background:var(--white);color:var(--ink);border-bottom-left-radius:6px}
+.bubble--pt{background:var(--cobalt);color:var(--white);border-bottom-right-radius:6px}
+.collage .b1{position:absolute;left:0;top:8px;z-index:2}
+.collage .b2{position:absolute;right:0;top:86px;z-index:2}
+.collage .s1{position:absolute;right:2%;bottom:6px;z-index:3;transform:rotate(-7deg);font-size:24px}
+.collage .s2{position:absolute;left:4%;bottom:64px;z-index:3;transform:rotate(5deg);font-size:17px;padding:8px 13px 9px}
+
+/* seções */
+.sec{padding:clamp(56px,8vw,104px) 0}
+.sec__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(26px,3.4vw,44px)}
+.h2{font-size:clamp(36px,4.6vw,60px);color:var(--ink)}
+.sec__head p{font-size:18px;color:var(--muted);max-width:26em}
+.sec__head p a{color:var(--cobalt);font-weight:800;text-underline-offset:4px;text-decoration-thickness:2px}
+
+/* para quem é: checklist */
+.fit{border:2px solid var(--lilac-2);border-radius:var(--radius);padding:clamp(28px,5vw,60px) clamp(22px,5vw,64px) clamp(30px,5vw,64px)}
+.fit .sec__head{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);padding-bottom:clamp(22px,3vw,34px);border-bottom:2px solid var(--lilac-2);margin-bottom:clamp(26px,3.4vw,40px)}
+.fit .h2{font-size:clamp(34px,3.6vw,48px)}
+.checks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 64px}
+.checks li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:18px;align-items:start}
+.checks svg{width:38px;height:38px}
+.checks h3{font-family:Caprasimo,Georgia,serif;font-weight:400;font-size:clamp(23px,2vw,27px);line-height:1.1;margin:4px 0 8px}
+.checks p{font-size:17.5px;color:var(--muted);max-width:27em}
+
+/* turma */
+.turma{background:var(--coral);border-radius:var(--radius);padding:clamp(28px,5vw,64px)}
+.turma__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(30px,5vw,64px);align-items:end;margin-bottom:clamp(30px,4vw,48px)}
+.turma .sticker{transform:rotate(-4deg);font-size:20px;margin-bottom:18px}
+.turma .h2{font-size:clamp(44px,6vw,80px)}
+.turma__head p{font-size:clamp(17px,1.45vw,19px);font-weight:600}
+.turma__head .btn{margin-top:24px}
+.turma__body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+
+.ficha{background:var(--white);border:2px solid var(--ink);border-radius:22px;overflow:hidden}
+.ficha__head{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:var(--white);padding:15px 22px;font-weight:800;font-size:16px}
+.ficha__head span:last-child{color:var(--coral);font-family:Caprasimo,Georgia,serif;font-weight:400;font-size:19px;line-height:1}
+.ficha dl{margin:0}
+.ficha .row{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;padding:15px 22px;border-top:2px solid var(--lilac)}
+.ficha .row:first-child{border-top:0}
+.ficha .row:nth-child(even){background:var(--lilac-3)}
+.ficha dt{font-size:15px;font-weight:700;color:var(--muted);padding-top:2px}
+.ficha dd{margin:0;font-size:17px;font-weight:800;line-height:1.45}
+.mark{background:var(--coral);color:var(--ink);padding:2px 10px;border-radius:6px}
+
+.phrases{background:var(--white);border-radius:26px;padding:20px clamp(16px,2.4vw,24px) 24px;transform:rotate(1.2deg);border:4px solid var(--white);box-shadow:0 0 0 1.5px rgba(28,22,49,.1)}
+.phrases__title{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;color:var(--muted);padding-bottom:14px;margin-bottom:16px;border-bottom:2px solid var(--lilac)}
+.phrases__title svg{width:22px;height:22px;color:var(--cobalt);flex:none}
+.pair{display:grid;gap:6px}
+.pair+.pair{margin-top:16px}
+.pair .bubble{max-width:86%}
+.pair .bubble--en{background:var(--lilac);justify-self:start}
+.pair .bubble--pt{justify-self:end}
+
+/* como funciona: linha do tempo */
+.line{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,2.6vw,36px);position:relative}
+.line::before{content:"";position:absolute;left:34px;right:14%;top:32px;height:4px;background:var(--lilac-2);border-radius:2px}
+.line li{position:relative}
+.dot{position:relative;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-family:Caprasimo,Georgia,serif;font-size:30px;line-height:1;border:5px solid var(--white);box-shadow:0 0 0 1.5px rgba(28,22,49,.12);margin-bottom:22px}
+.line li:nth-child(1) .dot{background:var(--coral);color:var(--ink)}
+.line li:nth-child(2) .dot{background:var(--lilac-2);color:var(--ink)}
+.line li:nth-child(3) .dot{background:var(--cobalt);color:var(--white)}
+.line h3{font-family:Caprasimo,Georgia,serif;font-weight:400;font-size:clamp(24px,2.2vw,29px);line-height:1.1;margin-bottom:10px}
+.line p{font-size:17px;color:var(--muted);max-width:21em}
+.line .end .dot{background:var(--ink);color:var(--coral)}
+.line .end .dot svg{width:30px;height:30px}
+.line .end h3{display:inline-block;background:var(--coral);color:var(--ink);padding:8px 14px 9px;border:4px solid var(--white);border-radius:16px;box-shadow:0 0 0 1.5px rgba(28,22,49,.12);transform:rotate(-3deg);margin:-4px 0 14px -4px;font-size:clamp(19px,1.8vw,24px);white-space:nowrap}
+
+/* sobre */
+.about{background:var(--lilac);border-radius:var(--radius);padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,5vw,64px);align-items:center}
+.about .h2{margin-bottom:20px}
+.about__text>p{font-size:clamp(17px,1.45vw,19px);color:var(--muted);max-width:32em}
+.about__text>p+p{margin-top:14px}
+.highlights{margin-top:32px;padding-top:26px;border-top:2px solid var(--lilac-2)}
+.highlights>p{font-weight:700;font-size:17px;max-width:30em;margin-bottom:18px}
+.hl-row{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px}
+.hl{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:15px}
+.hl__ring{width:84px;height:84px;border-radius:50%;padding:4px;border:3px solid var(--coral);background:var(--lilac)}
+.hl__in{width:100%;height:100%;border-radius:50%;display:grid;place-items:center}
+.hl:nth-child(1) .hl__in{background:var(--cobalt);color:var(--white)}
+.hl:nth-child(2) .hl__in{background:var(--white);color:var(--coral-dk)}
+.hl__in svg{width:32px;height:32px}
+.hl:hover .hl__ring{border-color:var(--cobalt)}
+.hl-row .dm{margin-left:6px}
+.post{background:var(--white);border-radius:24px;overflow:hidden;transform:rotate(-2deg);border:5px solid var(--white);box-shadow:0 0 0 1.5px rgba(28,22,49,.1);max-width:440px;justify-self:center;width:100%}
+.post__head{display:flex;align-items:center;gap:10px;padding:10px 12px 12px;font-weight:800;font-size:15px}
+.post__av{width:34px;height:34px;border-radius:50%;flex:none;border:2px solid var(--coral);--foco:50% 50%;--zoom:1.1}
+.post__head svg{width:16px;height:16px}
+.post blockquote{background:var(--coral);border-radius:16px;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,3.4vw,40px)}
+.post blockquote p{font-family:Caprasimo,Georgia,serif;font-size:clamp(26px,2.7vw,36px);line-height:1.12;color:var(--ink)}
+.post figcaption{padding:12px 12px 10px;font-size:15px;color:var(--muted)}
+
+/* dúvidas: 2 colunas abertas */
+.qa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,72px)}
+.qa{padding:28px 0 30px;border-top:2px solid var(--lilac-2)}
+.qa h3{display:flex;gap:14px;font-size:21px;font-weight:900;line-height:1.3;margin-bottom:10px}
+.qa h3::before{content:"?";flex:none;display:grid;place-items:center;width:32px;height:32px;margin-top:-2px;border-radius:50% 50% 50% 6px;background:var(--cobalt);color:var(--white);font-family:Caprasimo,Georgia,serif;font-weight:400;font-size:19px;line-height:1}
+.qa p{font-size:17px;color:var(--muted);padding-left:46px}
+.qa p a{color:var(--cobalt);font-weight:800}
+
+/* final */
+.final{background:var(--cobalt);color:var(--white);border-radius:var(--radius);padding:clamp(32px,5.4vw,72px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,64px);align-items:center}
+.final .sticker{transform:rotate(-4deg);font-size:clamp(18px,1.8vw,22px);margin-bottom:20px}
+.final .h2{color:var(--white);font-size:clamp(40px,5.2vw,72px);max-width:13ch}
+.final__text>p:not(.sticker){font-size:clamp(17px,1.5vw,20px);margin-top:18px;max-width:30em;color:#e8ebff}
+.final__ctas{display:flex;flex-direction:column;gap:14px;min-width:300px}
+
+/* rodapé */
+.foot{padding:40px 0 44px}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 30px}
+.foot p,.foot nav{font-size:15px;color:var(--muted)}
+.foot nav{display:flex;gap:22px;flex-wrap:wrap}
+.foot nav a{font-weight:800;color:var(--ink)}
+
+@media (max-width:960px){
+  .hero,.about{grid-template-columns:1fr}
+  .turma__head,.turma__body{grid-template-columns:1fr}
+  .turma__body{gap:28px}
+  .final{grid-template-columns:1fr}
+  .final__ctas{min-width:0;flex-direction:row;flex-wrap:wrap}
+  .line{grid-template-columns:1fr;gap:0;max-width:640px}
+  .line::before{display:block;left:32px;right:auto;top:34px;bottom:70px;width:4px;height:auto}
+  .line li{display:grid;grid-template-columns:68px minmax(0,1fr);gap:0 20px;padding-bottom:32px}
+  .line li:last-child{padding-bottom:0}
+  .dot{grid-row:span 2;margin:0}
+  .line h3{margin:14px 0 8px}
+  .line .end h3{justify-self:start;margin:12px 0 12px}
+  .handle__av{display:block}
+}
+@media (max-width:820px){
+  .nav{display:none}
+  .top__cta{display:inline-flex;min-height:46px;padding:10px 20px;font-size:16px}
+  .fit .sec__head{grid-template-columns:1fr}
+  .checks{grid-template-columns:1fr;gap:28px}
+  .qa-grid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  body{font-size:16.5px}
+  .strip{font-size:14px}
+  .strip .wrap{gap:4px 12px}
+  .brand{font-size:20px}
+  .top{padding:12px 0}
+  .top .wrap{gap:10px}
+  .top__cta{padding:10px 18px}
+  .hero{padding:26px 20px 18px}
+  .hero h1{font-size:clamp(36px,10.6vw,46px)}
+  .hero__ctas .btn{width:100%;font-size:17px;padding:14px 20px}
+  .hero__alt{text-align:center}
+  .collage{padding:62px 0 40px}
+  .arch{width:68%}
+  .collage .b1{top:0}
+  .collage .b2{top:58px}
+  .bubble{font-size:15px;max-width:210px}
+  .collage .s1{font-size:20px;bottom:10px;right:0}
+  .collage .s2{left:0;bottom:70px;font-size:15px}
+  .fit{padding:28px 20px 30px}
+  .checks li{grid-template-columns:32px minmax(0,1fr);gap:14px}
+  .checks svg{width:32px;height:32px}
+  .checks h3{margin-top:2px}
+  .checks p{font-size:16.5px}
+  .turma{padding:28px 20px}
+  .turma__head .btn{width:100%}
+  .ficha__head{padding:14px 18px}
+  .ficha .row{grid-template-columns:1fr;gap:2px;padding:13px 18px}
+  .phrases{transform:none}
+  .qa h3{font-size:19px;gap:12px}
+  .qa p{padding-left:44px}
+  .final{padding:32px 22px}
+  .final__ctas{flex-direction:column}
+  .final__ctas .btn{width:100%}
+}
+@media (max-width:480px){
+  .strip a{display:none}
+}
+@media (max-width:400px){
+  .hero__ctas .btn svg{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<!-- LINK DE MATRÍCULA: os botões com class="js-matricula" levam ao Instagram enquanto não houver link próprio. Para trocar, substitua o href deles. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ok" viewBox="0 0 24 24"><path d="M12 1.5l2.4 1.8 3-.2 1 2.8 2.5 1.7-.9 2.9.9 2.9-2.5 1.7-1 2.8-3-.2L12 22.5l-2.4-1.8-3 .2-1-2.8-2.5-1.7.9-2.9-.9-2.9 2.5-1.7 1-2.8 3 .2z" fill="#1743c2"/><path d="M7.6 12.2l3 3 5.8-6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M3.4 11.2L20 4l-5.6 16.2-3.2-6.9z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11.2 13.3L20 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="ck" viewBox="0 0 38 38"><circle cx="19" cy="19" r="19" fill="#1743c2"/><path d="M11.5 19.6l5 5L27 13.6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="strip">
+  <div class="wrap">
+    <p><strong>Matrículas abertas</strong> — Turma Travelers</p>
+    <a class="js-matricula" href="https://www.instagram.com/ingles.pelo.mundo/" target="_blank" rel="noopener">Quero minha vaga <svg aria-hidden="true"><use href="#arr"/></svg></a>
+  </div>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top">inglês <span>pelo mundo</span></a>
+    <a class="btn btn--cobalt top__cta js-matricula" href="https://www.instagram.com/ingles.pelo.mundo/" target="_blank" rel="noopener">Matrículas</a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#turma">A turma</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a class="btn btn--cobalt js-matricula" href="https://www.instagram.com/ingles.pelo.mundo/" target="_blank" rel="noopener">Matrículas</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <a class="handle" href="https://www.instagram.com/ingles.pelo.mundo/" target="_blank" rel="noopener"><span class="handle__av foto"><img src="img/victoria.jpg" width="600" height="600" alt=""></span>@ingles.pelo.mundo <svg role="img" aria-label="perfil verificado"><use href="#ok"/></svg></a>
+        <h1 class="disp" id="hero-title">Destrave o inglês e viaje sem medo.</h1>
+        <p>Inglês para iniciantes com a <strong>Teacher Victoria</strong>. A meta é destravar o seu inglês em 6 meses, treinando as situações da viagem e conversando com teacher nativo.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--cobalt js-matricula" href="https://www.instagram.com/ingles.pelo.mundo/" target="_blank" rel="noopener">Entrar na Turma Travelers <svg aria-hidden="true"><use href="#arr"/></svg></a>
+          <p class="hero__alt">Prefere perguntar antes? <a href="https://ig.me/m/ingles.pelo.mundo" target="_blank" rel="noopener">Mande uma mensagem</a></p>
+        </div>
+      </div>
+      <div class="collage">
+        <p class="bubble bubble--en b1" lang="en">Can I get the check, please?</p>
+        <p class="bubble bubble--pt b2">A conta, por favor?</p>
+        <div class="arch">
+          <div class="foto"><img src="img/victoria.jpg" width="600" height="600" alt="Teacher Victoria, de óculos escuros, num café ao ar livre"></div>
+        </div>
+        <p class="sticker sticker--white s2">Teacher Victoria</p>
+        <p class="sticker sticker--coral s1">Turma Travelers</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="sec" aria-labelledby="fit-title">
+    <div class="wrap">
+      <div class="fit">
+        <div class="sec__head">
+          <h2 class="disp h2" id="fit-title">A Turma Travelers é pra você se…</h2>
+          <p>Se você se reconheceu em pelo menos um desses, a turma foi pensada pra você.</p>
+        </div>
+        <ul class="checks">
+          <li><svg aria-hidden="true"><use href="#ck"/></svg>
+            <div><h3>Dá branco na hora H</h3><p>Você entende uma palavra ou outra, mas na hora de falar, nada sai.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#ck"/></svg>
+            <div><h3>Começou e parou</h3><p>Já tentou aplicativo, curso e vídeo no YouTube, e sempre parou no meio.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#ck"/></svg>
+            <div><h3>Tem viagem em vista</h3><p>Marcada ou sonhada, e você não quer depender de ninguém pra pedir um café.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#ck"/></svg>
+            <div><h3>Quer começar do básico</h3><p>Começar do zero, sem vergonha de errar.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" id="turma">
+    <section class="turma" aria-labelledby="turma-title">
+      <div class="turma__head">
+        <div>
+          <p class="sticker sticker--cobalt">Matrículas abertas</p>
+          <h2 class="disp h2" id="turma-title">Turma Travelers</h2>
+        </div>
+        <div>
+          <p>Uma turma de inglês para iniciantes com um destino claro: você conseguindo se comunicar numa viagem. Do check-in no aeroporto ao pedido no restaurante, passando por aquela pergunta de direção na rua.</p>
+          <a class="btn btn--cobalt js-matricula" href="https://www.instagram.com/ingles.pelo.mundo/" target="_blank" rel="noopener">Quero minha vaga</a>
+        </div>
+      </div>
+      <div class="turma__body">
+        <div class="ficha" role="group" aria-label="Ficha da Turma Travelers">
+          <div class="ficha__head"><span>Ficha da turma</span><span>Travelers</span></div>
+          <dl>
+            <div class="row"><dt>Nível</dt><dd>Iniciante — dá pra começar do zero</dd></div>
+            <div class="row"><dt>Meta</dt><dd>Destravar o inglês em 6 meses</dd></div>
+            <div class="row"><dt>Foco</dt><dd>O inglês da viagem: aeroporto, hotel, restaurante, rua</dd></div>
+            <div class="row"><dt>Conversação</dt><dd>Aulas com teacher nativo</dd></div>
+            <div class="row"><dt>Matrículas</dt><dd><span class="mark">Abertas</span></dd></div>
+          </dl>
+        </div>
+        <div class="phrases">
+          <p class="phrases__title"><svg aria-hidden="true"><use href="#send"/></svg>Frases que você vai usar lá fora</p>
+          <div class="pair">
+            <p class="bubble bubble--en" lang="en">Can I have a coffee, please?</p>
+            <p class="bubble bubble--pt">Um café, por favor?</p>
+          </div>
+          <div class="pair">
+            <p class="bubble bubble--en" lang="en">How do I get to the station?</p>
+            <p class="bubble bubble--pt">Como eu chego na estação?</p>
+          </div>
+          <div class="pair">
+            <p class="bubble bubble--en" lang="en">Sorry, could you say that again?</p>
+            <p class="bubble bubble--pt">Desculpa, pode repetir?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="sec" id="como-funciona" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="disp h2" id="how-title">Como funciona</h2>
+        <p>Três etapas e um destino: chegar lá e se virar em inglês.</p>
+      </div>
+      <ol class="line">
+        <li>
+          <span class="dot" aria-hidden="true">1</span>
+          <h3>Do zero</h3>
+          <p>Você começa pela base: pronúncia, as estruturas que mais aparecem e o vocabulário do dia a dia. Ninguém precisa chegar sabendo nada.</p>
+        </li>
+        <li>
+          <span class="dot" aria-hidden="true">2</span>
+          <h3>Situações de viagem</h3>
+          <p>Aeroporto, hotel, restaurante, compras, pedir ajuda na rua. Você treina o que vai precisar dizer quando estiver lá.</p>
+        </li>
+        <li>
+          <span class="dot" aria-hidden="true">3</span>
+          <h3>Conversação com nativo</h3>
+          <p>Aulas de conversação com teacher nativo pra perder o medo de falar e acostumar o ouvido com o inglês de verdade.</p>
+        </li>
+        <li class="end">
+          <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="currentColor"/></svg></span>
+          <h3>Viaje sem medo</h3>
+          <p>Pedir, perguntar, conversar. Por conta própria.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="wrap" id="sobre">
+    <section class="about" aria-labelledby="about-title">
+      <div class="about__text">
+        <h2 class="disp h2" id="about-title">Oi, eu sou a Victoria!</h2>
+        <p>Ensino inglês para iniciantes e criei o Inglês pelo Mundo pra quem sempre quis viajar, mas tinha medo de abrir a boca lá fora.</p>
+        <p>Aqui a gente começa do começo, sem pressa e sem vergonha de errar. O objetivo é um só: você chegar no destino e se virar sozinho.</p>
+        <div class="highlights">
+          <p>Quer ver quem já estuda comigo? Os relatos estão nos destaques do Instagram.</p>
+          <div class="hl-row">
+            <a class="hl" href="https://www.instagram.com/ingles.pelo.mundo/" target="_blank" rel="noopener">
+              <span class="hl__ring"><span class="hl__in"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="11" r="4.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 25c.8-4.6 4-7 8-7s7.2 2.4 8 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="22.5" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M21 18.2c3.6-.4 6.4 1.6 7 5.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></span>
+              Alunos
+            </a>
+            <a class="hl" href="https://www.instagram.com/ingles.pelo.mundo/" target="_blank" rel="noopener">
+              <span class="hl__ring"><span class="hl__in"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 7h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H14l-6 5v-5H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 13h12M10 17h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></span>
+              Feedbacks
+            </a>
+            <a class="dm" href="https://www.instagram.com/ingles.pelo.mundo/" target="_blank" rel="noopener">Ver os feedbacks no Instagram <svg aria-hidden="true"><use href="#arr"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <figure class="post">
+        <div class="post__head">
+          <span class="post__av foto"><img src="img/victoria.jpg" width="600" height="600" alt=""></span>
+          ingles.pelo.mundo <svg role="img" aria-label="perfil verificado"><use href="#ok"/></svg>
+        </div>
+        <blockquote>
+          <p>“Meu traço tóxico é que eu não gosto de sair de casa, mas amo sair do país.”</p>
+        </blockquote>
+        <figcaption>Victoria, num post do Instagram</figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <section class="sec" id="duvidas" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="disp h2" id="faq-title">Dúvidas frequentes</h2>
+        <p>Ficou alguma outra? É só <a href="https://ig.me/m/ingles.pelo.mundo" target="_blank" rel="noopener">mandar uma mensagem</a> no Instagram.</p>
+      </div>
+      <div class="qa-grid">
+        <div class="qa">
+          <h3>Nunca estudei inglês. Consigo acompanhar?</h3>
+          <p>Consegue. A Turma Travelers é para iniciantes, então tudo começa do zero.</p>
+        </div>
+        <div class="qa">
+          <h3>Em quanto tempo vou conseguir falar?</h3>
+          <p>A proposta da turma é destravar o seu inglês em 6 meses. Cada pessoa tem o seu ritmo, e a conversação com teacher nativo ajuda a perder o medo de falar.</p>
+        </div>
+        <div class="qa">
+          <h3>Quem dá as aulas de conversação?</h3>
+          <p>Um teacher nativo. Assim você se acostuma com o sotaque, a velocidade e as expressões de quem fala inglês todo dia.</p>
+        </div>
+        <div class="qa">
+          <h3>Como faço a matrícula?</h3>
+          <p>Pelos botões de matrícula desta página ou mandando uma mensagem no Instagram <a href="https://ig.me/m/ingles.pelo.mundo" target="_blank" rel="noopener">@ingles.pelo.mundo</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="final" aria-labelledby="final-title">
+      <div class="final__text">
+        <p class="sticker sticker--coral">Matrículas abertas</p>
+        <h2 class="disp h2" id="final-title">Sua próxima viagem pode ser em inglês.</h2>
+        <p>As matrículas da Turma Travelers estão abertas. Garanta a sua vaga ou mande suas dúvidas por mensagem.</p>
+      </div>
+      <div class="final__ctas">
+        <a class="btn btn--coral js-matricula" href="https://www.instagram.com/ingles.pelo.mundo/" target="_blank" rel="noopener">Quero me matricular</a>
+        <a class="btn btn--line" href="https://ig.me/m/ingles.pelo.mundo" target="_blank" rel="noopener">Mandar mensagem</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="#top">inglês <span>pelo mundo</span></a>
+    <p>Teacher Victoria · Inglês para iniciantes</p>
+    <nav aria-label="Rodapé">
+      <a href="https://www.instagram.com/ingles.pelo.mundo/" target="_blank" rel="noopener">@ingles.pelo.mundo</a>
+      <span>© 2026</span>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
